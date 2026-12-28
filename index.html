@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
+<script>
+(function(){
+  var t = 'light';
+  try {
+    var s = localStorage.getItem('cbse-theme');
+    if (s === 'light' || s === 'dark') t = s;
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'light' || q === 'dark') t = q;
+  } catch (e) {}
+  document.documentElement.dataset.theme = t;
+  document.documentElement.style.colorScheme = t;
+})();
+</script>
 <title>CBSE Class 12 · Mock Tests &amp; Question Bank 2026–27</title>
 <style>
 :root{
@@ -13,11 +26,67 @@
   --accent:#0071e3; --accent-dark:#0058b0; --accent-soft:rgba(0,113,227,.08);
   --green:#197d36; --green-bg:rgba(52,199,89,.14); --red:#c4161c; --red-bg:rgba(255,59,48,.10);
   --amber:#935700; --amber-bg:rgba(255,159,10,.16);
+  --topbar-bg:rgba(245,245,247,.78);
+  --pill-bg:rgba(0,0,0,.055); --pill-hover:rgba(0,0,0,.09);
+  --track-bg:rgba(0,0,0,.08);
+  --code-bg:#f2f2f5; --input-bg:#f5f5f7; --opt-bg:#ffffff;
+  --line-hover:rgba(0,0,0,.12); --line-hover2:rgba(0,0,0,.13);
+  --placeholder:#5f5f66;
+  --btn-text:#ffffff;
+  --green-ink:#145c2b; --red-ink:#96161a;
+  --accent-line:rgba(0,113,227,.25); --accent-line-2:rgba(0,113,227,.4);
+  --accent-soft-2:rgba(0,113,227,.15);
+  --focus-ring:rgba(0,113,227,.15);
   --r:22px; --r-md:16px; --r-sm:12px;
   --shadow:0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.045);
   --shadow-lg:0 2px 6px rgba(0,0,0,.05), 0 18px 44px rgba(0,0,0,.10);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a0a0a; --panel:#121211; --panel2:#181817;
+  --ink:#fafafa; --ink2:#d4d4d4; --muted:#a1a1a1; --muted2:#8c8c8e;
+  --line:rgba(250,250,250,.14); --hair:rgba(250,250,250,.075);
+  --accent:#d6b45e; --accent-dark:#e6c97e; --accent-soft:rgba(214,180,94,.13);
+  --green:#6fd6a8; --green-bg:rgba(111,214,168,.12); --red:#e39a9a; --red-bg:rgba(227,154,154,.13);
+  --amber:#d3c28f; --amber-bg:rgba(214,180,94,.14);
+  --topbar-bg:rgba(10,10,10,.78);
+  --pill-bg:rgba(255,255,255,.08); --pill-hover:rgba(255,255,255,.14);
+  --track-bg:rgba(255,255,255,.10);
+  --code-bg:rgba(255,255,255,.07); --input-bg:#161615; --opt-bg:#151514;
+  --line-hover:rgba(250,250,250,.22); --line-hover2:rgba(250,250,250,.22);
+  --placeholder:#98989d;
+  --btn-text:#0a0a0a;
+  --green-ink:#7fdbb2; --red-ink:#e9a6a6;
+  --accent-line:rgba(214,180,94,.35); --accent-line-2:rgba(214,180,94,.55);
+  --accent-soft-2:rgba(214,180,94,.22);
+  --focus-ring:rgba(214,180,94,.25);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.4);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.55), 0 20px 48px rgba(0,0,0,.55);
+}
+:root[data-theme="dark"] .sub-acc{--sc-ink:#7cb8ff;--sc-soft:rgba(10,132,255,.18)}
+:root[data-theme="dark"] .sub-bs{--sc-ink:#ffb84d;--sc-soft:rgba(255,159,10,.16)}
+:root[data-theme="dark"] .sub-eco{--sc-ink:#6fd6a8;--sc-soft:rgba(52,199,89,.16)}
+:root[data-theme="dark"] .sub-phy{--sc-ink:#b3b0f0;--sc-soft:rgba(88,81,219,.24)}
+:root[data-theme="dark"] .sub-chem{--sc-ink:#ff8fa3;--sc-soft:rgba(229,50,90,.18)}
+:root[data-theme="dark"] .sub-math{--sc-ink:#b5b5f2;--sc-soft:rgba(74,74,212,.24)}
+:root[data-theme="dark"] .sub-pe{--sc-ink:#ff9a90;--sc-soft:rgba(229,58,46,.18)}
+:root[data-theme="dark"] .sub-eng{--sc-ink:#9cc7c2;--sc-soft:rgba(0,157,148,.20)}
+:root[data-theme="dark"] .sub-paint{--sc-ink:#cdb3ea;--sc-soft:rgba(169,74,224,.20)}
+:root[data-theme="dark"] .ctile.blue{background:rgba(10,132,255,.18); color:#7cb8ff}
+:root[data-theme="dark"] .ctile.green{background:rgba(52,199,89,.16); color:#6fd6a8}
+:root[data-theme="dark"] .chipmark.m1,
+:root[data-theme="dark"] .mbadge.m1{background:rgba(10,132,255,.18); color:#7cb8ff}
+:root[data-theme="dark"] .chipmark.m2,
+:root[data-theme="dark"] .mbadge.m2{background:rgba(52,199,89,.16); color:#6fd6a8}
+:root[data-theme="dark"] .chipmark.m3,
+:root[data-theme="dark"] .mbadge.m3{background:rgba(255,159,10,.16); color:#ffb84d}
+:root[data-theme="dark"] .chipmark.m4,
+:root[data-theme="dark"] .mbadge.m4{background:rgba(175,82,222,.20); color:#cdb9ea}
+:root[data-theme="dark"] .chipmark.m5,
+:root[data-theme="dark"] .mbadge.m5{background:rgba(255,69,58,.17); color:#ff8f8a}
+:root[data-theme="dark"] .chipmark.m6,
+:root[data-theme="dark"] .mbadge.m6{background:rgba(0,157,148,.20); color:#a6c9c4}
 *{box-sizing:border-box}
 html,body{margin:0; padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -32,6 +101,23 @@ img{max-width:100%}
 h1,h2,h3,p{margin:0}
 a{color:var(--accent-dark)}
 :focus-visible{outline:2.5px solid var(--accent); outline-offset:3px; border-radius:10px}
+.topactions{display:flex; align-items:center; gap:8px}
+.theme-toggle{
+  width:36px; height:36px; flex:none; display:grid; place-items:center;
+  border:1px solid transparent; border-radius:50%; background:transparent;
+  color:var(--ink2); cursor:pointer;
+  transition:background-color .18s ease, color .18s ease, transform .2s ease;
+}
+.theme-toggle:hover{background:var(--pill-bg); color:var(--ink)}
+.theme-toggle:active{transform:scale(.94)}
+.theme-toggle svg{width:18px; height:18px}
+.theme-wash,.theme-ink{
+  position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:9999;
+}
+.theme-wash{mix-blend-mode:difference}
+.theme-instant *,.theme-instant *::before,.theme-instant *::after,
+.switching-theme *,.switching-theme *::before,.switching-theme *::after{transition:none!important}
+.switching-theme .topbar{background:var(--bg)}
 .wrap{max-width:1080px; margin:0 auto; padding:0 22px 96px}
 .hidden{display:none!important}
 
@@ -40,7 +126,7 @@ a{color:var(--accent-dark)}
   position:sticky; top:0; z-index:30;
   display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
   margin:0 -22px 0; padding:14px 22px;
-  background:rgba(245,245,247,.78);
+  background:var(--topbar-bg);
   -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid var(--hair);
 }
@@ -49,11 +135,11 @@ a{color:var(--accent-dark)}
 .brand span{font-size:13.5px; color:var(--muted)}
 .pillback{
   display:inline-flex; align-items:center; gap:6px;
-  background:rgba(0,0,0,.055); border:none; border-radius:999px;
+  background:var(--pill-bg); border:none; border-radius:999px;
   padding:7px 15px 7px 12px; font-size:14px; font-weight:560; color:var(--ink);
   transition:background .2s var(--ease), transform .2s var(--ease);
 }
-.pillback:hover{background:rgba(0,0,0,.09)}
+.pillback:hover{background:var(--pill-hover)}
 .pillback:active{transform:scale(.97)}
 
 /* page transitions */
@@ -73,7 +159,7 @@ a{color:var(--accent-dark)}
   padding:18px 18px; box-shadow:var(--shadow);
   transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
 }
-.scard:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:rgba(0,0,0,.12)}
+.scard:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:var(--line-hover)}
 .scard:active{transform:scale(.99)}
 .sicon{
   width:46px; height:46px; flex:none; border-radius:13px;
@@ -93,7 +179,7 @@ a{color:var(--accent-dark)}
 .scard .sbody{flex:1; min-width:0}
 .scard .st{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .scard h2{font-size:17px; font-weight:640; letter-spacing:-.02em; line-height:1.25}
-.scard .code{font-size:11px; color:var(--muted); background:#f2f2f5; padding:1px 7px; border-radius:999px; flex:none; font-variant-numeric:tabular-nums}
+.scard .code{font-size:11px; color:var(--muted); background:var(--code-bg); padding:1px 7px; border-radius:999px; flex:none; font-variant-numeric:tabular-nums}
 .scard .smeta{font-size:13.5px; color:var(--muted); margin:1px 0 9px; font-variant-numeric:tabular-nums}
 .scard .chips{display:flex; gap:5px; flex-wrap:wrap}
 .scard .goto{width:20px; height:20px; flex:none; color:var(--muted2); transition:transform .25s var(--ease)}
@@ -120,7 +206,7 @@ a{color:var(--accent-dark)}
   padding:24px; box-shadow:var(--shadow);
   transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
 }
-.choicecard:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:rgba(0,113,227,.25)}
+.choicecard:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:var(--accent-line)}
 .choicecard:active{transform:scale(.99)}
 .chead{display:flex; align-items:center; gap:13px}
 .ctile{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex:none}
@@ -148,7 +234,7 @@ a{color:var(--accent-dark)}
 .mcard span{font-size:13px; color:var(--muted)}
 .mcard button{
   margin-top:14px; align-self:flex-start;
-  background:var(--accent); border:none; color:#fff;
+  background:var(--accent); border:none; color:var(--btn-text);
   border-radius:999px; padding:8px 16px; font-size:13.5px; font-weight:600;
   transition:background .2s var(--ease), transform .2s var(--ease);
 }
@@ -168,17 +254,17 @@ a{color:var(--accent-dark)}
 .qsearch{margin:2px 0 14px; display:flex; gap:8px}
 .qsearch input{
   flex:1; max-width:400px; padding:10px 15px; border:1px solid var(--hair); border-radius:999px;
-  font:inherit; font-size:14px; background:#f5f5f7; color:var(--ink);
+  font:inherit; font-size:14px; background:var(--input-bg); color:var(--ink);
   transition:border-color .2s var(--ease), background .2s var(--ease);
 }
-.qsearch input::placeholder{color:#5f5f66; opacity:1}
-.qsearch input:focus{outline:none; border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+.qsearch input::placeholder{color:var(--placeholder); opacity:1}
+.qsearch input:focus{outline:none; border-color:var(--accent); background:var(--opt-bg); box-shadow:0 0 0 3px var(--focus-ring)}
 .qitem{
   background:var(--panel2); border:1px solid var(--hair); border-radius:var(--r-md);
   padding:16px 18px; margin-bottom:10px;
   transition:border-color .2s var(--ease), background .2s var(--ease);
 }
-.qitem:hover{border-color:rgba(0,0,0,.13); background:#fff}
+.qitem:hover{border-color:var(--line-hover2); background:var(--opt-bg)}
 .qmeta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; font-size:13px; color:var(--muted)}
 .mbadge{font-size:12px; font-weight:620; padding:2px 9px; border-radius:999px}
 .mbadge.m1{background:rgba(0,122,255,.10); color:#0058b0}
@@ -195,7 +281,7 @@ a{color:var(--accent-dark)}
   font-size:13.5px; font-weight:600; color:var(--accent-dark);
   transition:background .2s var(--ease), transform .2s var(--ease);
 }
-.showans:hover{background:rgba(0,113,227,.15)}
+.showans:hover{background:var(--accent-soft-2)}
 .showans:active{transform:scale(.97)}
 .ansbox{margin-top:11px; background:var(--panel2); border:1px solid var(--hair); border-radius:var(--r-sm); padding:13px 15px}
 .ansbox .atext{white-space:pre-wrap; font-size:14.5px; line-height:1.65; overflow-wrap:anywhere}
@@ -205,7 +291,7 @@ a{color:var(--accent-dark)}
 /* quiz */
 .qtop{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:26px 0 12px}
 .qtop .pos{font-size:13.5px; color:var(--muted); font-weight:560}
-.pbar{height:4px; background:rgba(0,0,0,.08); border-radius:99px; overflow:hidden; margin:2px 0 18px}
+.pbar{height:4px; background:var(--track-bg); border-radius:99px; overflow:hidden; margin:2px 0 18px}
 .pbar>div{height:100%; background:var(--accent); border-radius:99px; width:0; transition:width .35s var(--ease)}
 .qpanel{background:var(--panel); border:1px solid var(--hair); border-radius:var(--r); padding:26px 26px 22px; box-shadow:var(--shadow)}
 .qpanel .qmeta{font-size:13px; margin-bottom:6px}
@@ -215,31 +301,31 @@ a{color:var(--accent-dark)}
 .opts{display:grid; gap:10px; margin-top:20px}
 .opt{
   display:flex; gap:12px; align-items:flex-start; text-align:left;
-  background:#fff; border:1.5px solid var(--hair); border-radius:var(--r-md);
+  background:var(--opt-bg); border:1.5px solid var(--hair); border-radius:var(--r-md);
   padding:14px 16px; font-size:15.5px; line-height:1.45;
   transition:border-color .2s var(--ease), background .2s var(--ease), transform .15s var(--ease);
 }
-.opt:hover{border-color:rgba(0,113,227,.4); background:var(--panel2)}
+.opt:hover{border-color:var(--accent-line-2); background:var(--panel2)}
 .opt:active{transform:scale(.995)}
 .opt.sel{border-color:var(--accent); background:var(--accent-soft)}
 .opt .key{
   font-weight:660; font-size:13px; min-width:27px; height:27px; border-radius:50%;
   border:1px solid var(--hair); display:inline-flex; align-items:center; justify-content:center;
-  background:#f5f5f7; flex:none; margin-top:0; color:var(--ink2);
+  background:var(--input-bg); flex:none; margin-top:0; color:var(--ink2);
 }
-.opt.sel .key{background:var(--accent); color:#fff; border-color:var(--accent)}
+.opt.sel .key{background:var(--accent); color:var(--btn-text); border-color:var(--accent)}
 .nav{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px}
 .spacer{flex:1}
 .btn{
-  border:none; background:var(--accent); color:#fff; border-radius:999px;
+  border:none; background:var(--accent); color:var(--btn-text); border-radius:999px;
   padding:11px 22px; font-size:15px; font-weight:600;
   transition:background .2s var(--ease), transform .2s var(--ease), opacity .2s;
 }
 .btn:hover{background:var(--accent-dark)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.38; cursor:default; transform:none}
-.btn.ghost{background:rgba(0,0,0,.055); color:var(--ink)}
-.btn.ghost:hover{background:rgba(0,0,0,.09)}
+.btn.ghost{background:var(--pill-bg); color:var(--ink)}
+.btn.ghost:hover{background:var(--pill-hover)}
 .btn.link{background:none; color:var(--accent-dark); padding:8px 2px; font-weight:600; font-size:14.5px}
 .btn.link:hover{text-decoration:underline; background:none}
 .answered{font-size:13.5px; color:var(--muted)}
@@ -262,15 +348,15 @@ a{color:var(--accent-dark)}
 .tag.r{background:var(--red-bg); color:var(--red)}
 .tag.a{background:var(--amber-bg); color:var(--amber)}
 .ansline{padding:9px 13px; border-radius:10px; margin-top:6px; font-size:14.5px; line-height:1.45}
-.ansline.right{background:var(--green-bg); color:#145c2b}
-.ansline.you-wrong{background:var(--red-bg); color:#96161a}
-.ansline.you-right{background:var(--green-bg); color:#145c2b}
-.ansline.neutral{background:#f5f5f7; color:var(--ink2)}
+.ansline.right{background:var(--green-bg); color:var(--green-ink)}
+.ansline.you-wrong{background:var(--red-bg); color:var(--red-ink)}
+.ansline.you-right{background:var(--green-bg); color:var(--green-ink)}
+.ansline.neutral{background:var(--input-bg); color:var(--ink2)}
 .ansline .t{font-size:12px; font-weight:620; margin-left:5px}
-.why{margin-top:10px; background:var(--red-bg); color:#96161a; border-radius:var(--r-sm); padding:11px 14px; font-size:14px; line-height:1.55}
-.why.ok{background:var(--green-bg); color:#145c2b}
+.why{margin-top:10px; background:var(--red-bg); color:var(--red-ink); border-radius:var(--r-sm); padding:11px 14px; font-size:14px; line-height:1.55}
+.why.ok{background:var(--green-bg); color:var(--green-ink)}
 .why b{font-weight:660}
-.true{margin-top:8px; background:var(--green-bg); color:#145c2b; border-radius:var(--r-sm); padding:11px 14px; font-size:14px; line-height:1.55}
+.true{margin-top:8px; background:var(--green-bg); color:var(--green-ink); border-radius:var(--r-sm); padding:11px 14px; font-size:14px; line-height:1.55}
 .true b{font-weight:660}
 .loaderr{padding:40px 0; color:var(--muted); text-align:center}
 
@@ -298,7 +384,13 @@ a{color:var(--accent-dark)}
 <div class="wrap">
   <div class="topbar">
     <div class="brand"><b>CBSE Class 12</b><span>Mock tests &amp; question bank · 2026–27</span></div>
-    <button class="pillback hidden" id="topBack" type="button">← All subjects</button>
+    <div class="topactions">
+      <button class="pillback hidden" id="topBack" type="button">← All subjects</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
   </div>
   <div id="app"></div>
 </div>
@@ -659,6 +751,360 @@ async function route(){
 }
 window.addEventListener('hashchange', ()=>{ route(); });
 route();
+
+/* ---------- THEME (ink-wash transition) ---------- */
+const THEME_KEY = 'cbse-theme';
+// Theme switching: ink-wash transition (venom tendrils) spreads out from the toggle.
+// A canvas "ink wash" spreads out from the toggle button: a wobbling boundary
+// grows across the page, inverting the paper behind it, while thin tendrils
+// crawl ahead of the edge like something alive. Clicking again pulls it back.
+const root = () => document.documentElement;
+const TAU = Math.PI * 2;
+const { min, max, hypot, sin, cos, PI } = Math;
+const clamp = (u) => max(0, min(1, u));
+const smooth = (u) => {
+    const s = clamp(u);
+    return s * s * (3 - 2 * s);
+};
+function applyTheme(dark) {
+    const el = root();
+    el.classList.add('theme-instant');
+    el.dataset.theme = dark ? 'dark' : 'light';
+    el.style.colorScheme = dark ? 'dark' : 'light';
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.content = dark ? '#0a0a0a' : '#f5f5f7';
+    try {
+        localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    }
+    catch {
+        /* storage blocked */
+    }
+    void el.offsetWidth;
+    el.classList.remove('theme-instant');
+}
+function ribbon(ctx, points, color, offset, width) {
+    if (points.length < 2)
+        return;
+    const path = new Path2D();
+    const count = points.length;
+    for (const side of [1, -1]) {
+        for (let j = 0; j <= count; j++) {
+            const i = side === 1 ? min(j, count - 1) : count - 1 - min(j, count - 1);
+            const p = points[i];
+            const half = typeof width === 'number' ? width : width(p);
+            const d = p.r * (offset + side * half);
+            path.lineTo(p.x + (p.nx ?? 0) * d, p.y + (p.ny ?? 0) * d);
+        }
+    }
+    ctx.fillStyle = color;
+    ctx.fill(path);
+}
+function coat(ctx, points) {
+    // smooth the spine a little before computing normals
+    for (let pass = 0; pass < 2; pass++) {
+        let prev = points[0];
+        for (let i = 1; i < points.length - 1; i++) {
+            const p = points[i];
+            const next = points[i + 1];
+            const x = (prev.x + 2 * p.x + next.x) / 4;
+            const y = (prev.y + 2 * p.y + next.y) / 4;
+            prev = p;
+            points[i] = { ...p, x, y };
+        }
+    }
+    for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const prev = points[i - 1] || p;
+        const next = points[i + 1] || p;
+        const dx = next.x - prev.x;
+        const dy = next.y - prev.y;
+        const len = hypot(dx, dy) || 1;
+        p.nx = -dy / len;
+        p.ny = dx / len;
+        const facing = 0.55 * p.nx + 0.83 * p.ny;
+        p.light = smooth(0.57 + 0.48 * facing);
+    }
+    ribbon(ctx, points, 'rgba(0,0,0,0.18)', 0, 1.25);
+    ribbon(ctx, points, '#06080c', 0, 1);
+    ribbon(ctx, points, '#141922', -0.32, (p) => 0.26 * (p.light ?? 0));
+    ribbon(ctx, points, '#2c3646', -0.48, (p) => 0.12 * (p.light ?? 0));
+    ribbon(ctx, points, '#7c8ea6', -0.54, (p) => 0.04 * (p.light ?? 0));
+    ribbon(ctx, points, '#1b222d', 0.68, (p) => 0.12 * (1 - 0.8 * (p.light ?? 0)));
+}
+function makeRenderer(canvas, wash, x, y, mobile) {
+    const w = root().clientWidth;
+    const h = root().clientHeight;
+    if (!w || !h)
+        return null;
+    const far = hypot(max(x, w - x), max(y, h - y));
+    const scale = min(mobile ? min(w, h) / 530 : 1.55, far / 1110);
+    const dpr = min(1.25, window.devicePixelRatio || 1, Math.sqrt((mobile ? 540000 : 1250000) / (w * h)));
+    canvas.width = wash.width = Math.ceil(w * dpr);
+    canvas.height = wash.height = Math.ceil(h * dpr);
+    const c = canvas.getContext('2d');
+    const wc = wash.getContext('2d');
+    if (!c || !wc)
+        return null;
+    c.scale(canvas.width / w, canvas.height / h);
+    wc.scale(wash.width / w, wash.height / h);
+    const count = mobile ? 34 : 52;
+    const arms = Array.from({ length: count }, (_, i) => {
+        const angle = TAU * (i + 0.31 * sin(i * 31)) / count;
+        const seed = 3.71 * i;
+        return {
+            angle,
+            seed,
+            dx: cos(angle),
+            dy: sin(angle),
+            length: 150 + 78 * sin(8.6 * i) + 44 * cos(i * 17),
+            size: 19 + 7 * cos(i * 5.6) + 5 * sin(i * 7.8),
+            speed: 17 + 4 * sin(i * 7),
+            side: i % 2 ? 1 : -1,
+        };
+    });
+    const segments = mobile ? 150 : 340;
+    const trunkSteps = mobile ? 24 : 44;
+    const forkSteps = mobile ? 12 : 20;
+    const rootSteps = mobile ? 6 : 11;
+    const angles = Array.from({ length: segments }, (_, i) => {
+        const a = (i * TAU) / segments;
+        return { a, dx: cos(a), dy: sin(a) };
+    });
+    return (t) => {
+        c.clearRect(0, 0, w, h);
+        wc.clearRect(0, 0, w, h);
+        const pulse = sin(PI * t);
+        const strength = scale * smooth(t * 3.8) * smooth((1 - t) * 4.4);
+        const radius = (far + 8) * (0.62 * t + 0.38 * smooth(t));
+        const wave = t * 7.5;
+        const boundary = (a) => {
+            const folds = 44 * sin(5 * a + wave * 0.4) +
+                33 * cos(9 * a - wave * 0.36) +
+                20 * sin(16 * a + wave * 0.7) +
+                8 * cos(29 * a - wave) +
+                4 * sin(43 * a + wave);
+            return radius + folds * strength;
+        };
+        // the inverted paper behind the advancing edge
+        const blob = new Path2D();
+        for (const { a, dx, dy } of angles) {
+            const r = boundary(a);
+            blob.lineTo(x + dx * r, y + dy * r);
+        }
+        blob.closePath();
+        wc.fillStyle = '#f5f5f7';
+        wc.fill(blob);
+        if (strength < 0.01)
+            return;
+        // dark rim along the boundary, then the strands on top
+        c.save();
+        c.globalAlpha = min(1, strength * 1.2);
+        const rimWidth = strength * (16 + 5 * sin(wave * 1.3));
+        c.strokeStyle = '#080b11';
+        c.lineWidth = rimWidth;
+        c.lineJoin = 'round';
+        c.stroke(blob);
+        c.strokeStyle = '#161d29';
+        c.lineWidth = rimWidth * 0.45;
+        c.stroke(blob);
+        c.restore();
+        for (const { angle, seed, dx, dy, length, size, speed, side } of arms) {
+            const base = boundary(angle);
+            const bx = x + dx * base;
+            const by = y + dy * base;
+            if (bx < -100 * scale || bx > w + 100 * scale || by < -100 * scale || by > h + 100 * scale)
+                continue;
+            const cycle = t * speed + seed;
+            const grip = smooth(0.5 + 0.5 * sin(cycle));
+            const pull = 0.88 + 0.34 * smooth(0.45 + 0.65 * sin(cycle - 1));
+            const reach = strength * (length * (0.72 + 0.34 * grip) + 14 * sin(cycle * 0.63)) * pull;
+            const thickness = (size * strength * (0.94 - 0.24 * grip)) / Math.sqrt(pull);
+            const bend = 0.55 + 0.45 * pulse;
+            const trail = (distance) => {
+                const k = distance / scale;
+                return ((24 * sin(k * 0.025 + seed) + 10 * cos(k * 0.049 + seed * 3) + 22 * sin(k * 0.014 - seed)) *
+                    strength *
+                    bend);
+            };
+            const start = trail(base);
+            const center = (u) => {
+                const distance = base + reach * u;
+                const offset = trail(distance) -
+                    start * (1 - smooth(u * 1.4)) +
+                    strength * u * (10 * sin(cycle - 5 * u) + 18 * side * cos(cycle * 0.52 - 6 * u));
+                return { x: x + dx * distance - dy * offset, y: y + dy * distance + dx * offset };
+            };
+            const points = [];
+            for (let i = rootSteps; i > 0; i--) {
+                const v = i / rootSteps;
+                const distance = base - 56 * strength * v;
+                const offset = (trail(distance) - start) * 0.56;
+                points.push({
+                    x: x + distance * dx - offset * dy,
+                    y: y + distance * dy + offset * dx,
+                    r: thickness * (1 - smooth(v)),
+                });
+            }
+            for (let i = 0; i <= trunkSteps; i++) {
+                const u = i / trunkSteps;
+                const taper = 0.72 * (1 - u) ** 2 + 0.28 * (1 - u) + 0.08;
+                const bulge = 0.15 * sin(seed + u * 9) + 0.09 * cos(u * 15);
+                const tip = 0.13 * grip * smooth((u - 0.82) * 9);
+                const r = thickness * (taper * (1 + bulge) + tip) * Math.sqrt(clamp((1 - u) * 18));
+                points.push({ ...center(u), r });
+            }
+            const forkStart = center(0.32);
+            const fork = [];
+            for (let i = 0; i <= forkSteps; i++) {
+                const u = i / forkSteps;
+                const p = center(0.26 + u * 0.52);
+                const spread = side * strength * u * (46 + 22 * sin(seed + 4 * u) + 12 * sin(seed - u * 9));
+                fork.push({
+                    x: forkStart.x + (p.x - forkStart.x) - dy * spread,
+                    y: forkStart.y + (p.y - forkStart.y) + dx * spread,
+                    r: thickness * 0.24 * (1 - u) ** 1.25,
+                });
+            }
+            coat(c, fork);
+            coat(c, points);
+        }
+    };
+}
+let running = null;
+let graphicsLost = false;
+if (typeof document !== 'undefined') {
+    for (const event of ['contextlost', 'webglcontextlost']) {
+        document.addEventListener(event, () => {
+            graphicsLost = true;
+            running?.finish();
+        }, true);
+    }
+}
+function toggleTheme(button, currentDark, onChange) {
+    const el = root();
+    const dark = running ? !running.dark : !currentDark;
+    try {
+        localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    }
+    catch {
+        /* storage blocked */
+    }
+    const commit = (value) => {
+        applyTheme(value);
+        onChange(value);
+    };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (running) {
+        running.dark = dark;
+        running.resetTimeout();
+        return;
+    }
+    if (!button || reduced.matches || document.hidden || graphicsLost || !window.Path2D) {
+        commit(dark);
+        return;
+    }
+    const events = new AbortController();
+    const { signal } = events;
+    const mobile = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    const duration = mobile ? (dark ? 1250 : 1100) : dark ? 1720 : 1560;
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const wash = document.createElement('canvas');
+    const ink = document.createElement('canvas');
+    wash.className = 'theme-wash';
+    ink.className = 'theme-ink';
+    for (const layer of [wash, ink]) {
+        layer.setAttribute('aria-hidden', 'true');
+        layer.style.width = `${el.clientWidth}px`;
+        layer.style.height = `${el.clientHeight}px`;
+    }
+    let frame = 0;
+    let timeout = 0;
+    const state = {
+        dark,
+        finish: () => finish(),
+        resetTimeout: () => {
+            window.clearTimeout(timeout);
+            timeout = window.setTimeout(() => finish(), duration + 1000);
+        },
+    };
+    function finish() {
+        if (running !== state)
+            return;
+        running = null;
+        events.abort();
+        window.clearTimeout(timeout);
+        cancelAnimationFrame(frame);
+        wash.remove();
+        ink.remove();
+        wash.width = ink.width = 0;
+        el.classList.remove('switching-theme');
+        if (state.dark !== (el.dataset.theme === 'dark'))
+            commit(state.dark);
+    }
+    try {
+        running = state;
+        el.classList.add('switching-theme');
+        const render = makeRenderer(ink, wash, x, y, mobile);
+        if (!render)
+            return finish();
+        document.body.append(wash, ink);
+        for (const event of ['resize', 'scroll', 'pagehide']) {
+            window.addEventListener(event, finish, { signal, passive: true });
+        }
+        document.addEventListener('visibilitychange', finish, { signal });
+        reduced.addEventListener('change', finish, { signal });
+        window.addEventListener('storage', (event) => {
+            if (event.key === THEME_KEY || event.key === null) {
+                state.dark = event.newValue === 'dark';
+                finish();
+            }
+        }, { signal });
+        let previous = performance.now();
+        let progress = dark ? 0 : 1;
+        const paint = (now) => {
+            if (running !== state)
+                return;
+            const elapsed = now - previous;
+            if (elapsed > 300)
+                return finish();
+            if (elapsed >= 15) {
+                previous = now;
+                progress = clamp(progress + (state.dark ? elapsed : -elapsed) / duration);
+                if (progress <= 0 || progress >= 1)
+                    return finish();
+                render(progress);
+            }
+            frame = requestAnimationFrame(paint);
+        };
+        state.resetTimeout();
+        frame = requestAnimationFrame(paint);
+    }
+    catch {
+        graphicsLost = true;
+        finish();
+    }
+}
+
+(function initTheme(){
+  const btn = document.getElementById('themeToggle');
+  const mt = document.querySelector('meta[name="theme-color"]');
+  if (!btn) return;
+  const moon = btn.querySelector('.icon-moon');
+  const sun = btn.querySelector('.icon-sun');
+  let dark = document.documentElement.dataset.theme === 'dark';
+  const paint = (isDark) => {
+    dark = isDark;
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-pressed', String(isDark));
+    moon.style.display = isDark ? 'none' : '';
+    sun.style.display = isDark ? '' : 'none';
+  };
+  if (mt) mt.content = dark ? '#0a0a0a' : '#f5f5f7';
+  paint(dark);
+  btn.addEventListener('click', () => toggleTheme(btn, dark, paint));
+})();
 </script>
 </body>
 </html>

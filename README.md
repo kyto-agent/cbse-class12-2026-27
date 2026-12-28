@@ -2,6 +2,10 @@
 
 A single-page study app for CBSE Class 12. Pick a subject, then choose either its MCQ mock tests or its question bank grouped by marks. No build step, no backend, pure static HTML/CSS/JS.
 
+## Themes
+
+Light and dark, toggled from the moon/sun button in the top bar. The dark theme is ink black with warm gold accents, and the switch spreads across the screen with an ink-tendril wipe (same transition as the portfolio). The choice is saved in `localStorage` under `cbse-theme`. Add `?theme=dark` or `?theme=light` to the URL to force one without saving.
+
 ## Run locally
 
 ```bash
